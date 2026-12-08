@@ -4,3 +4,15 @@ services:
     command: sleep infinity
     volumes:
       - ..:/workspace
+
+  postgres:
+    image: postgres:18
+    volumes:
+      - database:/var/lib/postgresql
+    environment:
+      POSTGRES_USER: superuser
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: app
+
+volumes:
+  database:

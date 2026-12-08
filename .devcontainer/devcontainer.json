@@ -1,12 +1,16 @@
 {
   "name": "practice-prisma8",
-  "dockerComposeFile": ["compose.yaml"],
+  "dockerComposeFile": ["compose.yaml", "compose.env.yaml"],
   "service": "workspace",
   "workspaceFolder": "/workspace",
-  "postCreateCommand": "bun install",
+  // "postCreateCommand": "bun install",
   "customizations": {
     "vscode": {
-      "extensions": ["oxc.oxc-vscode", "Prisma.prisma"]
+      "extensions": [
+        "ms-ossdata.vscode-pgsql",
+        "oxc.oxc-vscode",
+        "Prisma.prisma"
+      ]
     }
   }
 }

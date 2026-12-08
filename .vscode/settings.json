@@ -1,0 +1,28 @@
+{
+  "[javascript][typescript][json][jsonc]": {
+    "editor.defaultFormatter": "oxc.oxc-vscode",
+    "editor.formatOnSave": true
+  },
+  "oxc.path.node": "/usr/local/bun-node-fallback-bin/node",
+  "pgsql.serverGroups": [
+    {
+      "name": "Servers",
+      "id": "servers"
+    }
+  ],
+  "pgsql.connections": [
+    {
+      "profileName": "superuser@postgres/app",
+      "id": "default",
+      "server": "postgres",
+      "user": "superuser",
+      "password": "",
+      "sslmode": "disable",
+      "database": "app",
+      "expiresOn": 0,
+      "sshPassword": "",
+      "groupId": "servers"
+    }
+  ],
+  "remote.autoForwardPorts": false
+}
