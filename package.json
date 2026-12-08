@@ -5,7 +5,9 @@
   "scripts": {
     "typecheck": "bun check",
     "contract:emit": "prisma contract emit",
-    "postinstall": "prisma skills sync"
+    "postinstall": "prisma skills sync",
+    "db:seed": "bun src/prisma/seed.ts",
+    "test": "bun test"
   },
   "devDependencies": {
     "@types/bun": "latest",
