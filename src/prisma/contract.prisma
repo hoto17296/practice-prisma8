@@ -23,6 +23,26 @@ model Post {
   content   String?
   author    User               @relation(fields: [authorId], references: [id])
   authorId  Int
+  tags      Tag[]
   createdAt DateTime           @default(now()) @onCreate(now())
   updatedAt temporal.UpdatedAt
+}
+
+model Tag {
+  id    Int    @id @default(autoincrement())
+  name  String @unique
+  posts Post[]
+}
+
+// Post と Tag の中間テーブル
+// @@id が 2 つの外部キーのカラムと一致していると、Post.tags / Tag.posts が N:M として認識される
+model PostTag {
+  postId Int
+  tagId  Int
+  // postId の検索は主キー (postId, tagId) の先頭カラムで賄えるので、外部キー用インデックスは作らない
+  post   Post @relation(fields: [postId], references: [id], onDelete: Cascade, index: false)
+  tag    Tag  @relation(fields: [tagId], references: [id], onDelete: Cascade)
+
+  @@id([postId, tagId])
+  @@index([tagId])
 }
