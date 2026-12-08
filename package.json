@@ -3,15 +3,26 @@
   "type": "module",
   "private": true,
   "scripts": {
-    "typecheck": "bun check"
+    "typecheck": "bun check",
+    "contract:emit": "prisma contract emit"
   },
   "devDependencies": {
-    "@types/bun": "latest"
+    "@types/bun": "latest",
+    "@types/node": "^26.6.11",
+    "prisma": "^8.0.0-rc.41"
   },
   "peerDependencies": {
     "typescript": "^7"
   },
   "dependencies": {
-    "prisma": "^8.0.0-rc.41"
+    "@prisma/orm-family-sql": "8.0.0-rc.28",
+    "@prisma/orm-framework": "8.0.0-rc.28",
+    "@prisma/orm-postgres": "8.0.0-rc.28",
+    "@prisma/orm-target-postgres": "8.0.0-rc.28",
+    "@prisma/orm-toolchain": "8.0.0-rc.28",
+    "@types/pg": "^8.20.0",
+    "dotenv": "^18.0.10",
+    "pg": "^8.23.1",
+    "temporal-polyfill": "^1.0.8"
   }
 }

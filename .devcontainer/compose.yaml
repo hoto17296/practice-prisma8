@@ -4,6 +4,8 @@ services:
     command: sleep infinity
     volumes:
       - ..:/workspace
+    environment:
+      DATABASE_URL: postgresql://superuser:password@postgres/app
 
   postgres:
     image: postgres:18
