@@ -1,10 +1,17 @@
 // use prisma-8
+type UserMetadata {
+  theme       String?
+  locale      String?
+  newsletter  Boolean?
+  lastLoginIp String?
+}
 
 model User {
   id        Int                @id @default(autoincrement())
   email     String             @unique
   username  String?
   name      String?
+  metadata  UserMetadata       @default(json`{}`)
   posts     Post[]
   createdAt DateTime           @default(now()) @onCreate(now())
   updatedAt temporal.UpdatedAt

@@ -137,6 +137,16 @@
                   "kind": "scalar"
                 }
               },
+              "metadata": {
+                "nullable": false,
+                "type": {
+                  "entityKind": "valueObject",
+                  "entityName": "UserMetadata",
+                  "kind": "valueObject",
+                  "namespaceId": "public",
+                  "plane": "storage"
+                }
+              },
               "name": {
                 "nullable": true,
                 "type": {
@@ -189,6 +199,9 @@
                 },
                 "id": {
                   "column": "id"
+                },
+                "metadata": {
+                  "column": "metadata"
                 },
                 "name": {
                   "column": "name"
@@ -299,6 +312,13 @@
               "uniques": []
             },
             "User": {
+              "checks": [
+                {
+                  "expression": "jsonb_path_match(\"metadata\", 'strict $.type() == \"object\" && !exists($.keyvalue() ? (@.key == \"lastLoginIp\" && !(@.value.type() == \"null\" || (@.value.type() == \"string\")))) && !exists($.keyvalue() ? (@.key == \"locale\" && !(@.value.type() == \"null\" || (@.value.type() == \"string\")))) && !exists($.keyvalue() ? (@.key == \"newsletter\" && !(@.value.type() == \"null\" || (@.value.type() == \"boolean\")))) && !exists($.keyvalue() ? (@.key == \"theme\" && !(@.value.type() == \"null\" || (@.value.type() == \"string\")))) && !exists($.keyvalue() ? (@.key != \"lastLoginIp\" && @.key != \"locale\" && @.key != \"newsletter\" && @.key != \"theme\"))') IS TRUE",
+                  "name": "User_metadata_shape_34b34cf0",
+                  "prefix": "User_metadata_shape"
+                }
+              ],
               "columns": {
                 "createdAt": {
                   "codecId": "pg/timestamptz-date@1",
@@ -323,6 +343,15 @@
                   "default": {
                     "expression": "autoincrement()",
                     "kind": "function"
+                  },
+                  "nullable": false
+                },
+                "metadata": {
+                  "codecId": "pg/jsonb@1",
+                  "dataType": "pg/jsonb",
+                  "default": {
+                    "kind": "literal",
+                    "value": {}
                   },
                   "nullable": false
                 },
@@ -360,13 +389,47 @@
                 }
               ]
             }
+          },
+          "valueObject": {
+            "UserMetadata": {
+              "fields": {
+                "lastLoginIp": {
+                  "nullable": true,
+                  "type": {
+                    "codecId": "pg/text@1",
+                    "kind": "scalar"
+                  }
+                },
+                "locale": {
+                  "nullable": true,
+                  "type": {
+                    "codecId": "pg/text@1",
+                    "kind": "scalar"
+                  }
+                },
+                "newsletter": {
+                  "nullable": true,
+                  "type": {
+                    "codecId": "pg/bool@1",
+                    "kind": "scalar"
+                  }
+                },
+                "theme": {
+                  "nullable": true,
+                  "type": {
+                    "codecId": "pg/text@1",
+                    "kind": "scalar"
+                  }
+                }
+              }
+            }
           }
         },
         "id": "public",
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "de0326a8209b6a1a2663b6c532079b8e86f21dae6728979fa9cb63826a867b5e"
+    "storageHash": "b4fd747a2ff429ce70f8796d7503953abe599a2428b9ccb3581356bb3469183e"
   },
   "execution": {
     "executionHash": "0088c17d621b020e0cc8901da283a90c4aafcd616a9f7a4974e3d38b2f989d91",
