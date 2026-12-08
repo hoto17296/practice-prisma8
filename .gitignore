@@ -1,2 +1,4 @@
 node_modules/
 dist/
+# prisma skills sync で生成（postinstall で自動 sync）
+.claude/skills/prisma-*

@@ -4,7 +4,8 @@
   "private": true,
   "scripts": {
     "typecheck": "bun check",
-    "contract:emit": "prisma contract emit"
+    "contract:emit": "prisma contract emit",
+    "postinstall": "prisma skills sync"
   },
   "devDependencies": {
     "@types/bun": "latest",
