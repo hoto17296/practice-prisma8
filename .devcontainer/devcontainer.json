@@ -3,7 +3,7 @@
   "dockerComposeFile": ["compose.yaml", "compose.env.yaml"],
   "service": "workspace",
   "workspaceFolder": "/workspace",
-  // "postCreateCommand": "bun install",
+  "postCreateCommand": "bun install",
   "customizations": {
     "vscode": {
       "extensions": [
